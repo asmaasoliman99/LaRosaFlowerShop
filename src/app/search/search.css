@@ -1,0 +1,186 @@
+/* الحاوية الأساسية */
+.search-page {
+    padding: 40px 10% 80px;
+    background-color: #fcfcfc;
+    min-height: 100vh;
+}
+
+/* الهيدر والعنوان */
+.search-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.search-header h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 50px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 18px;
+}
+
+/* شريط البحث */
+.search-bar {
+    max-width: 600px;
+    margin: 30px auto;
+    display: flex;
+    gap: 10px;
+    background: white;
+    padding: 8px;
+    border-radius: 50px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+}
+
+.search-bar input {
+    flex: 1;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    outline: none;
+    font-size: 16px;
+}
+
+.search-bar button {
+    background-color: #E36A6A;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.search-bar button:hover:not(:disabled) {
+    background-color: #c95a5a;
+    transform: scale(1.05);
+}
+
+.search-bar button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* الرسائل (Loading, Error, No Results) */
+.status-msg, .error-banner {
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px auto;
+    max-width: 500px;
+}
+
+.error-banner {
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+}
+
+.status-msg {
+    color: #666;
+    font-style: italic;
+}
+
+/* شبكة المنتجات */
+.results-count {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+/* كارت المنتج */
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+    border: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.card-image {
+    height: 250px;
+    overflow: hidden;
+    background-color: #f9f9f9;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.product-card:hover .card-image img {
+    transform: scale(1.1);
+}
+
+.card-body {
+    padding: 20px;
+    flex-grow: 1;
+}
+
+.category-badge {
+    display: inline-block;
+    background-color: rgba(227, 106, 106, 0.1);
+    color: #E36A6A;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.card-body h3 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* عشان لو العنوان طويل ما يبوظش الشكل */
+}
+
+.price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #E36A6A;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .search-page {
+        padding: 20px 5%;
+    }
+    .search-header h1 {
+        font-size: 35px;
+    }
+    .search-bar {
+        flex-direction: column;
+        background: transparent;
+        box-shadow: none;
+        border: none;
+    }
+    .search-bar input {
+        background: white;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        margin-bottom: 10px;
+    }
+}

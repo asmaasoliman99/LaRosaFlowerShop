@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="cardshop.css">
+  <title>Document</title>
+</head>
+<body>
+
+<div class="row g-4 justify-content-center">
+
+  @for (item of filteredProducts; track item.id) {
+    <div class="col-12 col-md-6 col-lg-4 d-flex justify-content-center">
+
+      <div class="product-card shadow-sm p-4 bg-white rounded-4 w-100"
+          style="border: 1px solid #eee; text-align: center; max-width: 400px;"
+          appShadow
+          [ngStyle]="{'background-color': item.quantity === 1 ? '#FBEFEF' : 'white'}">
+
+          <!------Best seller -->
+        <div class="position-relative">
+            @if (item.quantity >= 5) {
+              <span class="badge position-absolute top-0 start-0 m-2 text-bg-danger shadow-sm">
+                Best Seller
+              </span>
+            }
+          </div>
+
+        <div class="mb-3">
+          <img [src]="item.imgUrl" [alt]="item.name"
+              style="  width: 350px; object-fit: contain;">
+        </div>
+
+        <h3 class="mb-2" style="font-family: 'Dancing Script', cursive;">{{ item.name }}</h3>
+        <p class="fs-4 mb-2">{{ item.price | currency }}</p>
+
+        <p class="mb-4"> Quantity:
+          <span [style.color]="item.quantity > 0 ? 'black' : 'red'">{{ item.quantity }}</span>
+        </p>
+
+        <div class="d-grid gap-2">
+          <button (click)="onBuy(item.id)"
+                  [disabled]="item.quantity === 0"
+                  class="btn py-2"
+                  style="background-color: #ffcdc9; color: white; border: none; border-radius: 8px;">
+            {{ item.quantity > 0 ? 'Buy Now' : 'Out of Stock' }}
+          </button>
+
+          <button [routerLink]="['/products', item.id]"
+                  class="btn py-2"
+                  style="background-color: #FEEAC9; color: #555; border: none; border-radius: 8px;">
+            View Details
+          </button>
+        </div>
+      </div>
+
+    </div>
+  } @empty {
+    <div class="text-center mt-5">
+      <div class="alert alert-light border shadow-sm p-5">
+        <h4 class="text-muted">Oops! No flowers found with that name.</h4>
+        <p class="mb-0">Try searching for something else!</p>
+      </div>
+    </div>
+  }
+
+</div>

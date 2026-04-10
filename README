@@ -1,0 +1,26 @@
+A Modern Full stack E-commerce frontEnd with Angular20 -mini commerce
+
+- **Dynamic Registration Form**:
+  - Reactive Forms with custom validation (Password Match).
+  - Dynamic Form Building for multiple mobile numbers (Add/Remove).
+  - Full Bootstrap validation feedback (`is-valid`/`is-invalid`).
+
+- **User Authentication**:
+  - Integration with **Platzi Fake Store API**.
+
+  - **Guest Guard**: Prevents logged-in users from accessing Login/Register pages.
+
+  - **Auth Service**: Centralized login/register logic using RxJS.
+
+- **Product Management**:
+  - Dynamic product listing with Search functionality.
+  - Optimized API calls using `offset` and `limit`.
+
+- **Infrastructure**:
+  - Environment-based configurations for API URLs.
+  - **Dockerized**: Prepared with Dockerfile for containerization.
+
+-----------------------------------------
+- **Backend**: Platzi Fake Store API.
+
+git clone  https://github.com/asmaasoliman99/LaRosaFlowerShop.git

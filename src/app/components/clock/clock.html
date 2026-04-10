@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+      <div class="alert alert-dismissible fade show
+            shadow-sm text-center d-flex align-items-center justify-content-center p-3 "
+            role="alert"
+            style="background-color: #FEEAC9; border-color: #f7e0bc;
+            color: #7a5c3d; border-radius: 12px; min-width: 400px; margin: 5px;">
+
+            <div class="clock-content mx-3">
+              <strong class="display-9">{{ currentTime | date: 'mediumTime' }}</strong>
+              <span class="mx-2 fs-6 text-muted">|</span>
+              <span class="fs-6 font-monospace">{{ currentTime | date: 'fullDate' }}</span>
+            </div>
+
+            <!---CLOSE BUTTON----->
+            <button type="button"
+            (click)="requestClose()"
+                    class="btn-close ms-auto h-100 p-3"
+                    data-bs-dismiss="alert"
+                    aria-label="Close"
+                    style="position: relative; top: 0; right: 0;">
+            </button>
+      </div>
+</body>
+</html>
+
+

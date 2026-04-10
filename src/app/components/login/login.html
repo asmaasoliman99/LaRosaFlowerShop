@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+
+<section class="vh-100 d-flex align-items-center">
+  <div class="container">
+    <div class="card login-card shadow-lg border-0 overflow-hidden mx-auto">
+      <div class="row g-0">
+
+        <div class="col-md-6 p-5">
+          <div class="mb-5 text-center text-md-start">
+            <span class="brand-name">La Rosa</span>
+          </div>
+
+          <h3 class="mb-4 fw-normal">Log in</h3>
+
+          <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+
+            <div class="mb-4">
+              <label class="form-label fw-bold" for="emailInput">Email Address</label>
+              <input type="email"
+                    id="emailInput"
+                    formControlName="email"
+                    class="form-control custom-input"
+                    placeholder="example@mail.com"
+                    autocomplete="email"
+                    [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+
+              <div class="invalid-feedback">
+                @if (loginForm.get('email')?.errors?.['required']) { <span>Email is required!</span> }
+                @if (loginForm.get('email')?.errors?.['email']) { <span>Please enter a valid email.</span> }
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-bold" for="passInput">Password</label>
+              <input type="password"
+                    id="passInput"
+                    formControlName="password"
+                    class="form-control custom-input"
+                    placeholder="••••••••"
+                    autocomplete="current-password"
+                    [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+
+              <div class="invalid-feedback">
+                @if (loginForm.get('password')?.errors?.['required']) { <span>Password is required!</span> }
+                @if (loginForm.get('password')?.errors?.['minlength']) { <span>Must be at least 6 characters.</span> }
+              </div>
+            </div>
+
+            @if (errorMessage) {
+              <div class="alert alert-danger py-2 small border-0 mb-4">{{ errorMessage }}</div>
+            }
+
+            <div class="d-grid gap-2">
+              <button class="btn btn-login btn-lg" type="submit" [disabled]="loginForm.invalid || isLoading">
+                @if (isLoading) { <span class="spinner-border spinner-border-sm me-2"></span> }
+                Login
+              </button>
+
+              <button class="btn btn-outline-secondary" type="button" (click)="loginForm.reset()">
+                Reset Form
+              </button>
+            </div>
+
+            <p class="mt-4 text-center">
+              Don't have an account?
+              <a routerLink="/Register" class="register-link">Register here</a>
+            </p>
+          </form>
+        </div>
+
+        <div class="col-md-6 d-none d-md-block">
+          <img src="images/ro.jpg" class="img-fluid h-100" style="object-fit: cover;" alt="Flower background">
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

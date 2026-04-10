@@ -1,0 +1,90 @@
+
+.reg-container {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.reg-card {
+    max-width: 900px;
+    margin: auto;
+    border-radius: 20px;
+    border: none;
+    overflow: hidden;
+}
+
+.reg-img {
+    height: 100%;
+    object-fit: cover;
+    min-height: 550px;
+}
+
+.reg-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 40px;
+    color: #E36A6A;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.reg-label {
+    font-weight: bold;
+    color: #444;
+}
+
+.reg-input {
+    border-radius: 10px !important;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+}
+
+.reg-input:focus {
+    box-shadow: 0 0 0 0.25rem rgba(227, 106, 106, 0.2) !important;
+    border-color: #ffcdc9 !important;
+}
+
+.btn-register {
+    background-color: #ffcdc9 !important;
+    color: white !important;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    border: none;
+    transition: 0.3s ease;
+}
+
+.btn-register:hover {
+    background-color: #c95a5a !important;
+    transform: scale(1.02);
+}
+
+.btn-reset {
+    color: #888 !important;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.add-btn {
+    color: #E36A6A !important;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn-remove {
+    border: 1px solid #dc3545;
+    color: #dc3545;
+    border-radius: 0 10px 10px 0;
+}
+
+.success-card {
+    max-width: 500px;
+    background-color: #FCF9EA;
+    border-radius: 15px;
+    border: 1px dashed #E36A6A;
+}
+
+.welcome-text {
+    color: #E36A6A;
+    font-family: 'Dancing Script', cursive;
+    font-weight: bold;
+}

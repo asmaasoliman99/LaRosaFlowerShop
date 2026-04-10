@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="search.css">
+  <title>Document</title>
+</head>
+<body>
+
+<section class="search-page">
+  <div class="search-header">
+    <h1>Search Products</h1>
+    <p class="subtitle">Find what you're looking for</p>
+
+    <div class="search-bar">
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        placeholder="e.g. shoes, chair, laptop..."
+        (keyup.enter)="search()"
+      />
+      <button (click)="search()" [disabled]="loading || !searchTerm.trim()">
+        <span *ngIf="!loading">Search</span>
+        <span *ngIf="loading">Searching...</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  
+  <div *ngIf="loading" class="status-msg">Searching for "{{ searchTerm }}"...</div>
+
+  <div *ngIf="error" class="error-banner">{{ error }}</div>
+
+  <div *ngIf="searched && !loading && products.length === 0 && !error" class="status-msg">
+    No products found for "<strong>{{ searchTerm }}</strong>". Try a different term.
+  </div>
+
+  <!-- Results grid -->
+  <div *ngIf="products.length > 0" class="results-section">
+    <p class="results-count">{{ products.length }} result(s) found</p>
+
+    <div class="products-grid">
+      <div class="product-card" *ngFor="let product of products">
+        <div class="card-image">
+          <img [src]="getImage(product)" [alt]="product.title" />
+        </div>
+        <div class="card-body">
+          <span class="category-badge">{{ product.category.name }}</span>
+          <h3 [title]="product.title">{{ product.title }}</h3>
+          <p class="price">\${{ product.price }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

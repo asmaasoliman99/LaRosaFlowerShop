@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="register.css">
+  <title>Document</title>
+</head>
+<body>
+
+  <div class="container reg-container">
+  <div class="card reg-card shadow-lg">
+    <div class="row g-0">
+
+      <div class="col-md-5 d-none d-md-block">
+        <img src="images/re.jpg" class="img-fluid reg-img" alt="Register Image">
+      </div>
+
+      <div class="col-md-7 p-4">
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="form-content">
+          <h2 class="reg-title">Register 🌸</h2>
+
+          <div class="mb-3">
+            <label class="form-label reg-label">Full Name</label>
+            <input type="text" formControlName="fullName" class="form-control reg-input"
+                  [class.is-invalid]="registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched"
+                  [class.is-valid]="registerForm.get('fullName')?.valid && registerForm.get('fullName')?.touched">
+            <div class="invalid-feedback">
+              @if (registerForm.get('fullName')?.errors?.['required']) { <span>Name is required.</span> }
+              @if (registerForm.get('fullName')?.errors?.['minlength']) { <span>Min length is 5 characters.</span> }
+            </div>
+          </div>
+
+          <div class="mb-3">
+              <label class="form-label reg-label">Email Address</label>
+              <input type="email" formControlName="email" class="form-control reg-input"
+                    [class.is-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
+                    [class.is-valid]="registerForm.get('email')?.valid && registerForm.get('email')?.touched">
+
+              <div class="invalid-feedback">
+                @if (registerForm.get('email')?.errors?.['required']) {
+                  <span>Email is required.</span>
+                }
+                @if (registerForm.get('email')?.errors?.['email'] || registerForm.get('email')?.errors?.['pattern']) {
+                  <span>Please enter a valid email address (e.g., name@mail.com).</span>
+                }
+              </div>
+            </div>
+
+          <div formArrayName="mobileNumbers" class="mb-3">
+            <label class="form-label reg-label">Mobile Numbers</label>
+            @for (mobile of mobileNumbers.controls; track $index) {
+              <div class="input-group mb-2">
+                <input [formControlName]="$index" class="form-control reg-input" placeholder="01xxxxxxxxx"
+                      [class.is-invalid]="mobile.invalid && mobile.touched"
+                      [class.is-valid]="mobile.valid && mobile.touched">
+                @if ($index > 0) {
+                  <button type="button" class="btn btn-remove" (click)="removeMobile($index)">Remove</button>
+                }
+                <div class="invalid-feedback">Enter a valid Egyptian mobile number.</div>
+              </div>
+            }
+            <button type="button" class="btn btn-link add-btn" (click)="addMobile()">
+              + Add Another Mobile
+            </button>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label reg-label">Password</label>
+              <input type="password" formControlName="password" class="form-control reg-input"
+                    [class.is-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+              <div class="invalid-feedback">Min 6 chars required.</div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label reg-label">Confirm</label>
+              <input type="password" formControlName="confirmPassword" class="form-control reg-input"
+                    [class.is-invalid]="registerForm.hasError('mismatch') && registerForm.get('confirmPassword')?.touched">
+              <div class="invalid-feedback">Passwords don't match!</div>
+            </div>
+          </div>
+
+          <div class="d-grid gap-2 mt-4">
+            <button type="submit" class="btn btn-register">Register Now</button>
+            <button type="button" (click)="resetForm()" class="btn btn-reset">Reset Form</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  @if (submittedData) {
+    <div class="card success-card mt-4 mx-auto animate__animated animate__fadeInUp">
+      <div class="card-body text-center">
+        <h4 class="welcome-text">Welcome, {{ submittedData.fullName }}!</h4>
+        <p class="mb-1"><strong>Email:</strong> {{ submittedData.email }}</p>
+        <p class="small">Account created successfully.</p>
+      </div>
+    </div>
+  }
+</div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="product.css">
+  <title>Document</title>
+</head>
+<body>
+
+<div class="container">
+<div class="mb-3">
+  <h6 for="categoryFilter" class="form-label">Filter by Category:</h6>
+    <select class="form-select form-select-lg"
+      [(ngModel)]="selectedCatId"
+      (change)="filterProducts()"
+      id="categoryFilter">
+      <option value="0">All Categories</option>
+          @for (category of categories; track category.id) {
+          <option [value]="category.id">{{category.name}}</option>
+          }
+    </select>
+  </div>
+
+  <div>
+    <p>{{ currentDate | date:'fullDate' }}</p>
+      <h6 class="card-title">Payment Method</h6>
+        <div class="alert alert-light">
+          {{ '1234567890123456' | credit }}
+        </div>
+    </div>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4 mt-5"  >
+    @for (product of filteredProducts; track product.id) {
+    <div class="col-12">
+      <div class="card" appShadow [ngStyle]="{'background-color': product.quantity === 1 ? '#FFF2D0' : 'white'}">
+
+        <!-----FOR LOOP BEST SELLER -->
+        <div class="position-relative"> <img [src]="product.imgUrl" class="card-img-top" alt="...">
+            @if (product.quantity >= 5) {
+              <span class="badge position-absolute top-0 start-0 m-2 text-bg-danger shadow-sm">
+                Best Seller
+              </span>
+            }
+          </div>
+
+        <div class="card-body">
+          <h5 class="card-title">{{product.name}}</h5>
+          <p class="card-text">price : {{product.price |currency }} </p>
+          <p class="card-text">Quantity : {{product.quantity}} </p>
+          <!---BUY BRODUCT-->
+          <div class="d-grid">
+            <button class="btn"(click)="buyproduct(product)"
+                    [disabled]="product.quantity === 0">
+                    {{ product.quantity > 0 ? 'Buy Now' : 'Out of Stock' }}
+            </button>
+          <!-----SEE DETAILS-->
+            <button class="btn" (click)="openDetails(product)">Details</button>
+            </div>
+      </div>
+    </div>
+  </div>
+    }
+</div>
+</div>
+
+<!-----PARENT&CHILD-->
+@if (currentSelectedProduct) {
+  <app-product-details
+    [selectedProduct]="currentSelectedProduct"
+    (closeDetails)="hideDetails()">
+  </app-product-details>
+}
+

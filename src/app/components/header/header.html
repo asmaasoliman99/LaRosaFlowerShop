@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="header.css">
+
+  <title>la rosa</title>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand brand-logo" routerLink="/">
+      La Rosa
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" routerLink="/Home" routerLinkActive="active">Home</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/product" routerLinkActive="active">Products</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/products" routerLinkActive="active">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/APIProductsComponent" routerLinkActive="active">API Products</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/search-products" routerLinkActive="active">Search</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/About" routerLinkActive="active">About us</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/Contact" routerLinkActive="active">Contact us</a></li>
+
+
+        @if (!authService.isLoggedIn()) {
+          <li class="nav-item">
+            <a class="nav-link fw-bold auth-link" routerLink="/Login">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-bold auth-link" routerLink="/Register">Register</a>
+          </li>
+        }
+
+        @if (authService.isLoggedIn()) {
+          <li class="nav-item ms-lg-3">
+            <button class="btn btn-logout" (click)="logout()">
+              Logout
+            </button>
+          </li>
+        }
+
+      </ul>
+    </div>
+  </div>
+</nav>

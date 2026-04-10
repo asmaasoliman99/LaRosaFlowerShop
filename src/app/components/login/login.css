@@ -1,0 +1,90 @@
+
+.login-card {
+    max-width: 900px;
+    margin: auto;
+    border-radius: 20px;
+}
+
+.brand-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 50px;
+    color: #E36A6A;
+}
+
+.login-header {
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.custom-label {
+    font-weight: bold;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.custom-input {
+    border-radius: 12px !important;
+    padding: 12px;
+    border: 1px solid #ddd;
+    font-size: 1rem;
+}
+
+.custom-input:focus {
+    box-shadow: 0 0 0 0.25rem rgba(227, 106, 106, 0.1) !important;
+    border-color: #E36A6A !important;
+}
+
+.btn-login {
+    background-color: #E36A6A !important;
+    color: white !important;
+    padding: 12px;
+    font-weight: bold;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.btn-login:hover:not(:disabled) {
+    background-color: #c95a5a !important;
+    transform: translateY(-2px);
+}
+
+.btn-reset-link {
+    color: #6c757d;
+    background: transparent;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.btn-reset-link:hover {
+    background-color: #f8f9fa;
+}
+
+.register-link {
+    color: #E36A6A;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.register-link:hover {
+    text-decoration: underline;
+}
+
+.login-img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    min-height: 500px;
+}
+
+.success-card {
+    background-color: #FCF9EA !important;
+    border-radius: 15px;
+}
+
+.success-title {
+    color: #E36A6A;
+    font-weight: bold;
+}

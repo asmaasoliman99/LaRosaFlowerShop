@@ -1,0 +1,115 @@
+
+.navbar {
+    background-color: #ffffff;
+    padding: 1rem 0;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+
+.brand-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 38px;
+    font-weight: 700;
+    color: #333 !important;
+    margin-left: 80px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.brand-logo:hover {
+    color: #E36A6A !important;
+}
+
+
+#navbarNav {
+    margin-right: 80px;
+}
+
+.nav-link {
+    font-size: 16px;
+    font-weight: 500;
+    color: #555 !important;
+    margin: 0 10px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #E36A6A;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #E36A6A !important;
+}
+
+.auth-link {
+    color: #E36A6A !important;
+    border: 1px solid transparent;
+    padding: 8px 15px !important;
+    border-radius: 8px;
+}
+
+.auth-link:hover {
+    border-color: #E36A6A;
+    background-color: rgba(227, 106, 106, 0.05);
+}
+
+
+.btn-logout {
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+    padding: 8px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+    background-color: #842029;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(132, 32, 41, 0.2);
+}
+
+@media (max-width: 991.98px) {
+    .brand-logo {
+        margin-left: 20px;
+        font-size: 30px;
+    }
+
+    #navbarNav {
+        margin-right: 0;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .nav-link {
+        margin: 10px 0;
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .btn-logout {
+        width: 100%;
+        margin-top: 15px;
+    }
+}
